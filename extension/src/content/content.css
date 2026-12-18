@@ -1,0 +1,254 @@
+/* Truth's Verdict — YouTube Shorts Overlay Styles */
+#tv-floating-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 17, 21, 0.92);
+  backdrop-filter: blur(10px);
+  color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+#tv-floating-btn:hover {
+  transform: translateY(-1px);
+  border-color: #7c5cff;
+  background: rgba(22, 25, 32, 0.98);
+}
+
+#tv-floating-btn .tv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7c5cff;
+}
+
+#tv-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 148px;
+  width: 360px;
+  max-height: 74vh;
+  overflow-y: auto;
+  z-index: 10000;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #13161c;
+  color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  padding: 16px;
+}
+
+#tv-panel * {
+  box-sizing: border-box;
+}
+
+.tv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tv-brand {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  color: #f3f4f6;
+}
+
+.tv-close {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.tv-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+}
+
+.tv-verdict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tv-badge-REAL {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.tv-badge-SEMI-REAL {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.tv-badge-FAKE {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.tv-badge-UNVERIFIED {
+  background: rgba(107, 114, 128, 0.2);
+  color: #d1d5db;
+  border: 1px solid rgba(107, 114, 128, 0.35);
+}
+
+.tv-score {
+  font-weight: 700;
+  font-size: 14px;
+  color: #f3f4f6;
+}
+
+.tv-section {
+  margin-bottom: 12px;
+}
+
+.tv-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.tv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tv-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #e5e7eb;
+}
+
+.tv-list {
+  margin: 0;
+  padding-left: 16px;
+  color: #e5e7eb;
+}
+
+.tv-list li {
+  margin-bottom: 4px;
+}
+
+.tv-link {
+  color: #a78bfa;
+  text-decoration: none;
+  font-size: 12px;
+  display: block;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.tv-link:hover {
+  text-decoration: underline;
+}
+
+.tv-details-toggle {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d1d5db;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.tv-details-toggle:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.tv-muted {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.tv-intervention {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 340px;
+  z-index: 10001;
+  background: #161920;
+  border: 1px solid rgba(124, 92, 255, 0.45);
+  border-radius: 12px;
+  padding: 14px;
+  color: #f3f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.tv-intervention-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tv-btn-primary {
+  background: #7c5cff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tv-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
