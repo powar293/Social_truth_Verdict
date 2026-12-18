@@ -48,6 +48,9 @@ Short-form video is built for speed, not truth:
 ### 4. Real-Time Insights & Habit Network
 ![Real-Time Insights & Habit Network](docs/screenshots/insights-habit-network.png)
 
+### 5. Protecting Students from Misleading "Free Govt Course" Claims
+![Student Course Reality Check](docs/screenshots/reality-check-student-course.png)
+
 ---
 
 ## How It Works
