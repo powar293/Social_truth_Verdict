@@ -34,6 +34,16 @@ Short-form video is built for speed, not truth:
 
 ---
 
+## Screenshots
+
+### 1. Contextual Focus Check on YouTube Shorts
+![Focus Check Nudge](docs/screenshots/focus-check-nudge.jpg)
+
+### 2. Your Attention Today Dashboard
+![Your Attention Today Dashboard](docs/screenshots/attention-dashboard.jpg)
+
+---
+
 ## How It Works
 
 ```mermaid
