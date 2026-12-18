@@ -1,50 +1,62 @@
+<div align="center">
+
 # Truth's Verdict
 
-**Don't just watch. Understand what you watch.**
+### *Don't just watch. Understand what you watch.*
 
-Truth's Verdict is a Chrome extension for YouTube Shorts that does two things without getting in your way:
-1. **Reality Check**: One click beside any Short to see if a claim holds up, what the creator is likely trying to do, and what important details were left out.
-2. **Attention Tracker**: Quietly tracks how many Shorts you watch, how long you spend, and whether you're sticking to your goals or drifting into random scrolling.
+A lightweight Chrome extension + AI fact-checking assistant for **YouTube Shorts** that helps you spot misleading claims in one click and stay mindful of your attention.
 
----
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Manifest%20V3-7c5cff?style=flat-square&logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white)](https://ai.google.dev/)
+[![Privacy First](https://img.shields.io/badge/Privacy-Local%20Storage-10b981?style=flat-square)](#privacy--control)
 
-## Why I built this
-
-YouTube Shorts is full of 30-second advice like *"Pass this exam and get a ₹20 lakh package"* or *"Use this one trick to double your money."* Most of the time, the hook is half-true and the catch is buried. At the same time, it's easy to open YouTube to learn something and look up 25 minutes later wondering where the time went.
-
-Truth's Verdict gives you a quick second opinion when you want one, and a simple mirror for your attention when you need it.
+</div>
 
 ---
 
-## What it does
+## The Problem
 
-### 1. On-Demand Reality Check
-While watching any YouTube Short, click the floating **Reality Check** button in the bottom-right corner. You get a compact breakdown in a few seconds:
-- **Truth Verdict**: `REAL`, `SEMI-REAL`, `FAKE`, or `UNVERIFIED`
-- **Credibility Score (1–10)**: Based on evidence quality and completeness
-- **Method Reality**: Whether the advice is actually practical or overhyped
-- **Hidden Catch**: 1–3 short points on what the video skipped or assumed
-- **Likely Creator Intent**: e.g., Genuine Information, Clickbait, Lead Generation
-- **Evidence**: Links to grounded sources when available
+Short-form video is built for speed, not truth:
+- **Half-truths & hype**: *"Pass this exam for a guaranteed ₹20L package"* or *"Use this one trick to double your money."* The hook is catchy, while the conditions and risks are left out.
+- **Passive scrolling**: You open YouTube to learn something for 5 minutes and look up 30 minutes later wondering where the time went.
 
-### 2. Your Attention Today
-Open the extension popup anytime to see:
-- **Goal Alignment (%)**: How much of your Shorts watching matches the goals you picked
-- **Shorts Watched & Time Spent**: Simple daily totals
-- **Attention State**: `Focused`, `Drifting`, or `Overloaded`
-- **View Insights**: Expands to show horizontal topic bars and a **Habit Network** mapping how your topics connect
+## Our Solution
+
+**Truth's Verdict** works quietly alongside your normal YouTube Shorts experience without getting in the way:
+
+| Feature | What It Does | Why It Matters |
+| :--- | :--- | :--- |
+| **On-Demand Reality Check** | Click the floating **Reality Check** button beside any Short to get a structured breakdown in seconds. | Separates **REAL**, **SEMI-REAL**, **FAKE**, and **UNVERIFIED** claims with grounded sources. |
+| **Hidden Catch & Intent** | Highlights 1–3 missing conditions and likely creator patterns (e.g., Clickbait, Lead Funnel, Educational). | Helps you see *why* a video was framed a certain way. |
+| **Your Attention Today** | Tracks Shorts watched, active time, and **Goal Alignment (%)** locally in your browser. | Shows whether you are **Focused**, **Drifting**, or **Overloaded** at a glance. |
+| **Habit Network** | Visualizes how your watched topics connect over a session inside **View Insights**. | Makes repeated scrolling loops easy to spot. |
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[Watch YouTube Short] --> B{Click Reality Check?}
+    B -- Yes --> C[Extract URL, Title & Captions]
+    C --> D[FastAPI + Gemini + Search Grounding]
+    D --> E[Verdict, Score 1-10, Hidden Catch & Sources]
+    B -- No --> F[Local Focus Tracker]
+    F --> G[Your Attention Today + Habit Network]
+```
 
 ---
 
 ## Real-World Use Cases
 
-- **Students & Exam Prep**: Check viral study hacks, syllabus rumors, or guaranteed-salary claims before trusting them.
-- **Career & Finance**: Spot lead-generation funnels and unrealistic income promises in 5 seconds.
-- **Mindful Browsing**: Notice when a 5-minute break turns into 20 off-topic Shorts, with gentle, dismissible nudges.
+- **Students & Exam Aspirants**: Verify viral study hacks, syllabus rumors, and guaranteed-salary claims before acting on them.
+- **Career & Personal Finance**: Spot lead-generation funnels and unrealistic income promises in 5 seconds.
+- **Intentional Browsing**: Set your learning goals (e.g., *Programming*, *Studying*, *AI & Technology*) and get a gentle, dismissible nudge only when you start drifting.
 
 ---
 
-## How to Run It Locally
+## Quick Start
 
 ### 1. Start the Backend (FastAPI + Gemini)
 ```powershell
@@ -52,12 +64,12 @@ cd backend
 pip install -r requirements.txt
 copy .env.example .env
 ```
-Open `backend/.env` and add your Google AI Studio API key:
+Add your Google AI Studio key to `backend/.env`:
 ```env
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
-Then start the server:
+Run the server:
 ```powershell
 python -m uvicorn app.main:app --reload --port 8000
 ```
@@ -68,22 +80,30 @@ cd extension
 npm install
 npm run build
 ```
-1. Open Chrome and go to `chrome://extensions/`
+1. Open Chrome and navigate to `chrome://extensions/`
 2. Enable **Developer mode** (top-right)
 3. Click **Load unpacked** and select `extension/dist`
 4. Open any YouTube Short (`https://www.youtube.com/shorts/...`) and click **Reality Check**
 
 ---
 
-## Privacy
+## Privacy & Control
 
-- No camera, microphone, keystroke, or full browsing history tracking.
-- Your focus stats and cached verdicts stay in your browser's local storage (`chrome.storage.local`).
-- You can pause tracking or clear all local data anytime in **Settings**.
+Your attention data belongs to you:
+- **Zero invasive tracking**: No camera, microphone, keystroke, or full browsing history collection.
+- **Local-first**: Focus stats and cached verdicts are stored in `chrome.storage.local`.
+- **Full control**: Pause tracking or clear all local data anytime in **Settings**.
+- **On-demand AI**: Video analysis only runs when you explicitly click **Reality Check**.
 
 ---
 
-## Tests
+## Testing
 
 - **Backend**: `cd backend && python -m pytest -v`
 - **Extension**: `cd extension && npm test`
+
+---
+
+<div align="center">
+If you find Truth's Verdict helpful, consider giving this repository a ⭐!
+</div>
