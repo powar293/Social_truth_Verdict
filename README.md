@@ -36,10 +36,13 @@ Short-form video is built for speed, not truth:
 
 ## Screenshots
 
-### 1. Contextual Focus Check on YouTube Shorts
+### 1. On-Demand Reality Check Output
+![Reality Check Output](docs/screenshots/reality-check-output.jpg)
+
+### 2. Contextual Focus Check on YouTube Shorts
 ![Focus Check Nudge](docs/screenshots/focus-check-nudge.jpg)
 
-### 2. Your Attention Today Dashboard
+### 3. Your Attention Today Dashboard
 ![Your Attention Today Dashboard](docs/screenshots/attention-dashboard.jpg)
 
 ---
