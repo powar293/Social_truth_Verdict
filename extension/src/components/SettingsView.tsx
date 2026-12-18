@@ -13,6 +13,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onClearData,
 }) => {
   const [cleared, setCleared] = useState(false);
+  const [customGoal, setCustomGoal] = useState('');
 
   const toggleGoal = (goal: string) => {
     const next = settings.goals.includes(goal)
@@ -20,6 +21,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       : [...settings.goals, goal];
     onSave({ goals: next });
   };
+
+  const addCustomGoal = () => {
+    const trimmed = customGoal.trim();
+    if (!trimmed) return;
+    if (!settings.goals.some((g) => g.toLowerCase() === trimmed.toLowerCase())) {
+      onSave({ goals: [...settings.goals, trimmed] });
+    }
+    setCustomGoal('');
+  };
+
+  const allGoalChips = Array.from(new Set([...DEFAULT_GOALS, ...settings.goals]));
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -33,7 +45,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       >
         <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '8px' }}>Your Goals</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-          {DEFAULT_GOALS.map((goal) => {
+          {allGoalChips.map((goal) => {
             const active = settings.goals.includes(goal);
             return (
               <button
@@ -55,6 +67,39 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </button>
             );
           })}
+        </div>
+        <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+          <input
+            type="text"
+            value={customGoal}
+            onChange={(e) => setCustomGoal(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && addCustomGoal()}
+            placeholder="Add custom goal (e.g. Python)"
+            style={{
+              flex: 1,
+              padding: '6px 9px',
+              borderRadius: '8px',
+              border: '1px solid var(--border-subtle)',
+              background: 'var(--bg-elevated)',
+              color: 'var(--text-primary)',
+              fontSize: '11px',
+            }}
+          />
+          <button
+            onClick={addCustomGoal}
+            style={{
+              padding: '6px 10px',
+              borderRadius: '8px',
+              border: 'none',
+              background: 'var(--accent-primary)',
+              color: '#fff',
+              fontSize: '11px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Add
+          </button>
         </div>
       </div>
 

@@ -8,6 +8,7 @@ interface OnboardingProps {
 
 export const Onboarding: React.FC<OnboardingProps> = ({ initialSettings, onComplete }) => {
   const [selectedGoals, setSelectedGoals] = useState<string[]>(initialSettings.goals);
+  const [customGoal, setCustomGoal] = useState('');
   const [trackingEnabled, setTrackingEnabled] = useState<boolean>(
     initialSettings.trackingEnabled
   );
@@ -17,6 +18,17 @@ export const Onboarding: React.FC<OnboardingProps> = ({ initialSettings, onCompl
       prev.includes(goal) ? prev.filter((g) => g !== goal) : [...prev, goal]
     );
   };
+
+  const addCustomGoal = () => {
+    const trimmed = customGoal.trim();
+    if (!trimmed) return;
+    if (!selectedGoals.some((g) => g.toLowerCase() === trimmed.toLowerCase())) {
+      setSelectedGoals((prev) => [...prev, trimmed]);
+    }
+    setCustomGoal('');
+  };
+
+  const allGoalChips = Array.from(new Set([...DEFAULT_GOALS, ...selectedGoals]));
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -33,7 +45,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ initialSettings, onCompl
           Select your learning or focus goals:
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-          {DEFAULT_GOALS.map((goal) => {
+          {allGoalChips.map((goal) => {
             const active = selectedGoals.includes(goal);
             return (
               <button
@@ -55,6 +67,39 @@ export const Onboarding: React.FC<OnboardingProps> = ({ initialSettings, onCompl
               </button>
             );
           })}
+        </div>
+        <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
+          <input
+            type="text"
+            value={customGoal}
+            onChange={(e) => setCustomGoal(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && addCustomGoal()}
+            placeholder="Add custom goal (e.g. Python)"
+            style={{
+              flex: 1,
+              padding: '6px 10px',
+              borderRadius: '8px',
+              border: '1px solid var(--border-subtle)',
+              background: 'var(--bg-secondary)',
+              color: 'var(--text-primary)',
+              fontSize: '12px',
+            }}
+          />
+          <button
+            onClick={addCustomGoal}
+            style={{
+              padding: '6px 12px',
+              borderRadius: '8px',
+              border: 'none',
+              background: 'var(--accent-primary)',
+              color: '#fff',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Add
+          </button>
         </div>
       </div>
 

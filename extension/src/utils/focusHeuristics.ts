@@ -9,15 +9,31 @@ const TOPIC_KEYWORDS: Record<string, string[]> = {
   'Entertainment': ['funny', 'comedy', 'meme', 'prank', 'dance', 'song', 'music', 'movie', 'gaming', 'vlog', 'challenge', 'reaction'],
 };
 
-export function classifyTopic(title: string, channelName?: string): string {
+export function classifyTopic(
+  title: string,
+  channelName?: string,
+  customGoals: string[] = []
+): string {
   const text = `${title} ${channelName || ''}`.toLowerCase();
-  let bestTopic = 'General Learning';
+
+  // Check user's custom goals first (e.g. "Python", "UPSC")
+  for (const goal of customGoals) {
+    const g = goal.trim().toLowerCase();
+    if (g && text.includes(g)) {
+      return goal.trim();
+    }
+  }
+
+  let bestTopic = 'Other';
   let bestScore = 0;
 
   for (const [topic, keywords] of Object.entries(TOPIC_KEYWORDS)) {
     let score = 0;
     for (const kw of keywords) {
-      if (text.includes(kw)) score += 1;
+      const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp(`\\b${escaped}\\b`, 'i').test(text)) {
+        score += 1;
+      }
     }
     if (score > bestScore) {
       bestScore = score;
@@ -27,9 +43,25 @@ export function classifyTopic(title: string, channelName?: string): string {
   return bestTopic;
 }
 
-export function isTopicGoalRelated(topic: string, goals: string[]): boolean {
-  if (goals.length === 0) return true;
-  return goals.some((g) => g.toLowerCase() === topic.toLowerCase());
+export function isTopicGoalRelated(
+  topic: string,
+  goals: string[],
+  title?: string,
+  channelName?: string
+): boolean {
+  if (goals.length === 0) return false;
+  const topicLower = topic.toLowerCase();
+  if (goals.some((g) => g.trim().toLowerCase() === topicLower)) {
+    return true;
+  }
+  if (title || channelName) {
+    const text = `${title || ''} ${channelName || ''}`.toLowerCase();
+    return goals.some((g) => {
+      const trimmed = g.trim().toLowerCase();
+      return trimmed.length > 0 && text.includes(trimmed);
+    });
+  }
+  return false;
 }
 
 export function deriveAttentionState(state: FocusTrackerState): AttentionState {

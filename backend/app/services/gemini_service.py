@@ -85,7 +85,6 @@ async def analyze_short_with_gemini(
         system_instruction=SYSTEM_PROMPT,
         response_mime_type="application/json",
         response_schema=GeminiAnalysisPayload,
-        tools=[types.Tool(google_search=types.GoogleSearch())],
         temperature=0.2,
     )
 
@@ -110,15 +109,36 @@ async def analyze_short_with_gemini(
         analysis_mode = "video_url"
     except Exception:
         # Fallback: Transcript + Metadata or Metadata-only
-        response = await asyncio.wait_for(
-            asyncio.to_thread(
-                client.models.generate_content,
-                model=settings.gemini_model,
-                contents=prompt_text,
-                config=config,
-            ),
-            timeout=settings.request_timeout_seconds,
-        )
+        try:
+            response = await asyncio.wait_for(
+                asyncio.to_thread(
+                    client.models.generate_content,
+                    model=settings.gemini_model,
+                    contents=prompt_text,
+                    config=config,
+                ),
+                timeout=settings.request_timeout_seconds,
+            )
+        except Exception as exc:
+            if "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                # Retry once without Google Search grounding to reduce quota usage
+                config_no_search = types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    response_mime_type="application/json",
+                    response_schema=GeminiAnalysisPayload,
+                    temperature=0.2,
+                )
+                response = await asyncio.wait_for(
+                    asyncio.to_thread(
+                        client.models.generate_content,
+                        model=settings.gemini_model,
+                        contents=prompt_text,
+                        config=config_no_search,
+                    ),
+                    timeout=settings.request_timeout_seconds,
+                )
+            else:
+                raise
 
     raw_text = response.text or "{}"
     parsed = GeminiAnalysisPayload.model_validate(json.loads(raw_text))
@@ -129,7 +149,7 @@ async def analyze_short_with_gemini(
         limitations.append("Captions/transcript were unavailable; analysis is based on title and metadata.")
 
     return AnalyzeResponse(
-        **parsed.model_dump(),
+        **parsed.model_dump(exclude={"limitations"}),
         videoId=req.video_id,
         url=canonical_url,
         title=req.title,

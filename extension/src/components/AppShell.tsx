@@ -25,6 +25,24 @@ export const AppShell: React.FC<{ compact?: boolean }> = ({ compact = false }) =
       setFocusState(f);
       document.documentElement.setAttribute('data-theme', s.theme);
     });
+
+    const handleStorageChange = (
+      changes: { [key: string]: chrome.storage.StorageChange },
+      areaName: string
+    ) => {
+      if (areaName !== 'local') return;
+      if (changes.tv_focus_state?.newValue) {
+        setFocusState(changes.tv_focus_state.newValue as FocusTrackerState);
+      }
+      if (changes.tv_settings?.newValue) {
+        const nextSettings = changes.tv_settings.newValue as UserSettings;
+        setSettings(nextSettings);
+        document.documentElement.setAttribute('data-theme', nextSettings.theme);
+      }
+    };
+
+    chrome.storage.onChanged.addListener(handleStorageChange);
+    return () => chrome.storage.onChanged.removeListener(handleStorageChange);
   }, []);
 
   if (!settings) {

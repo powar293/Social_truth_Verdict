@@ -90,8 +90,13 @@ async function handleRecordWatch(payload: {
     return { tracked: false, intervention: null };
   }
 
-  const topic = classifyTopic(payload.title, payload.channelName);
-  const isGoalRelated = isTopicGoalRelated(topic, settings.goals);
+  const topic = classifyTopic(payload.title, payload.channelName, settings.goals);
+  const isGoalRelated = isTopicGoalRelated(
+    topic,
+    settings.goals,
+    payload.title,
+    payload.channelName
+  );
 
   const event: ShortWatchEvent = {
     videoId: payload.videoId,

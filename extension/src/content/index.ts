@@ -211,6 +211,11 @@ async function onRealityCheckClick() {
   }, 1500);
 
   try {
+    if (!chrome?.runtime?.sendMessage) {
+      window.clearInterval(stageTimer);
+      renderError(panel, 'Extension was reloaded. Please refresh this YouTube tab.');
+      return;
+    }
     const metadata = extractShortMetadata(currentVideoId);
     const response = await chrome.runtime.sendMessage({
       type: 'ANALYZE_SHORT',
