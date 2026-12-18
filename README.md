@@ -45,6 +45,9 @@ Short-form video is built for speed, not truth:
 ### 3. Your Attention Today Dashboard
 ![Your Attention Today Dashboard](docs/screenshots/attention-dashboard.jpg)
 
+### 4. Real-Time Insights & Habit Network
+![Real-Time Insights & Habit Network](docs/screenshots/insights-habit-network.png)
+
 ---
 
 ## How It Works
